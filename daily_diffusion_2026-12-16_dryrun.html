@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0F14">
+<meta name="description" content="Daily Diffusion — AI news, denoised. Wednesday, 16 December 2026.">
+<meta name="dd-date" content="2026-12-16">
+<title>Daily Diffusion — AI news, denoised · Wednesday, 16 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens — taken from the reference palette ===== */
+:root{
+  --bg:#0D0F14;            /* Deep Background */
+  --panel:#141720;         /* Dark Accent (cards, panels) */
+  --glass:rgba(20,23,32,.58);
+  --blue:#3D7EFF;          /* Electric accent */
+  --blue-2:#1F4FE0; --blue-deep:#0A1D7A;
+  --white:#FFFFFF;         /* Soft White */
+  --text-2:#C6CCD8; --muted:#8A93A6; --faint:#5B6375;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+  --display:"Outfit","Inter Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --pad:18px; --max:1200px;
+}
+@media (min-width:720px){ :root{ --pad:32px; } }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px;background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+body{margin:0;background:var(--bg);color:var(--white);font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:10px;z-index:99;background:var(--white);color:var(--bg);padding:8px 14px;border-radius:999px}
+.skip:focus{left:10px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.hl{color:var(--blue)}
+em.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:#cfe0ff}
+
+/* ===== Pills & bits ===== */
+.pill-link{transition:border-color .2s}
+.pill-link:hover{border-color:rgba(61,126,255,.7)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(13,15,20,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  font:500 13.5px/1 var(--display);color:var(--white);white-space:nowrap}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px 0 14px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(13,15,20,.5);font:500 12.5px/1 var(--display);
+  letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--white);
+  color:var(--blue-2);font:500 11.5px/1 var(--display);white-space:nowrap}
+.spark{display:inline-grid;place-items:center;width:30px;height:30px;font-size:15px;color:var(--white);flex:none}
+.src{font:500 12px/1 var(--display);letter-spacing:.02em;color:var(--muted)}
+.why{display:flex;gap:8px;margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#b9c8ea}
+.why::before{content:"✦";color:var(--blue);flex:none;font-size:12px;line-height:1.75}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-lg);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+
+/* ===== Imagery: monochrome + electric-blue duotone, colour returns on hover ===== */
+.ph{position:relative;overflow:hidden;border-radius:var(--r-md);aspect-ratio:1.91/1;
+  background:radial-gradient(120% 90% at 85% 10%,rgba(61,126,255,.55),rgba(10,29,122,.35) 40%,var(--panel) 75%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(1) contrast(1.08) brightness(.82);transition:filter .5s ease,transform .7s ease}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:var(--blue);mix-blend-mode:color;opacity:.38;transition:opacity .5s}
+.ph::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(13,15,20,0) 45%,rgba(13,15,20,.55)),
+             radial-gradient(90% 70% at 100% 0%,rgba(61,126,255,.35),transparent 60%)}
+.ph-empty{display:grid;place-items:center}
+.ph-empty span{font-size:22px;color:rgba(255,255,255,.7);position:relative;z-index:2}
+@media (hover:hover){
+  .story:hover .ph img{filter:grayscale(.15) contrast(1.02) brightness(.95)}
+  .story:hover .ph::before{opacity:.12}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){ .story:hover .ph img{transform:scale(1.04)} }
+.story{position:relative}
+.story h3 a::after{content:"";position:absolute;inset:0;z-index:3}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;padding:10px var(--pad)}
+.topbar-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:18px;height:52px;padding:0 8px 0 20px;
+  border-radius:999px;background:rgba(13,15,20,.62);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.logo{font:500 22px/1 var(--display);letter-spacing:-.03em;flex:none}
+.logo b{font-weight:500;color:var(--blue)}
+.logo sup{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--white);margin-left:3px;vertical-align:top;margin-top:2px}
+.topnav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;
+  mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 24px),transparent)}
+.topnav::-webkit-scrollbar{display:none}
+.topnav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0 10px}
+.topnav a{display:block;padding:9px 12px;border-radius:999px;font:500 13px/1 var(--display);color:var(--muted);white-space:nowrap;transition:color .15s,background-color .15s}
+.topnav a:hover{color:var(--white)}
+.topnav a[aria-current="true"]{color:var(--white);background:rgba(255,255,255,.08)}
+.cta{flex:none;display:none;height:36px;padding:0 16px;align-items:center;border-radius:999px;background:var(--white);color:var(--bg);font:500 13px/1 var(--display)}
+@media (min-width:900px){ .cta{display:inline-flex} }
+
+/* ===== Panels (rounded, glowing — like the reference boards) ===== */
+.panel{position:relative;overflow:hidden;border-radius:var(--r-xl);margin:0 auto;max-width:calc(var(--max) + 2*var(--pad) - 24px)}
+.panels{padding:0 12px}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 75%);mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 75%)}
+.guides{position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 6px,transparent 6px 14px);
+  background-size:1px 100%;background-repeat:no-repeat;
+  background-position:20% 0,40% 0,60% 0,80% 0;opacity:.5}
+.guides{background-image:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.13) 0 6px,transparent 6px 14px),
+  repeating-linear-gradient(180deg,rgba(255,255,255,.13) 0 6px,transparent 6px 14px),
+  repeating-linear-gradient(180deg,rgba(255,255,255,.13) 0 6px,transparent 6px 14px)}
+.guides{background-position:25% 0,50% 0,75% 0;background-size:1px 100%}
+
+/* ===== Hero ===== */
+.hero{min-height:min(88vh,760px);display:flex;flex-direction:column;padding:22px 24px 26px;
+  background:radial-gradient(70% 60% at 100% 100%,#1b3fd6 0%,#0b1a6e 35%,transparent 70%),
+             radial-gradient(60% 50% at 0% 0%,rgba(61,126,255,.18),transparent 60%),#05060a}
+@media (min-width:720px){ .hero{padding:34px 40px 36px} }
+.wave{position:absolute;left:-10%;right:-25%;top:34%;height:42%;pointer-events:none;
+  background:radial-gradient(60% 55% at 70% 50%,rgba(140,180,255,.95) 0%,rgba(61,126,255,.85) 18%,rgba(31,79,224,.55) 40%,rgba(10,29,122,0) 72%);
+  filter:blur(28px);transform:rotate(-9deg);border-radius:50%}
+.wave.w2{top:48%;height:30%;left:20%;right:-30%;opacity:.55;filter:blur(50px);transform:rotate(-14deg)}
+@media (prefers-reduced-motion:no-preference){ .wave{animation:drift 14s ease-in-out infinite alternate} }
+@keyframes drift{to{transform:rotate(-6deg) translateY(-14px) translateX(-2%)}}
+.hero-tags{position:relative;z-index:2;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+.hero-tags::-webkit-scrollbar{display:none}
+.hero-tags .pill:last-child{margin-left:auto}
+.hero-main{position:relative;z-index:2;margin-top:auto;padding-top:120px}
+.hero h1{font:400 clamp(46px,10.5vw,118px)/.94 var(--display);letter-spacing:-.045em;margin:0;max-width:11ch}
+.hero h1 em.it{font-size:1.04em}
+.hero-sub{margin:22px 0 0;max-width:46ch;font-size:16px;color:var(--text-2)}
+.hero-foot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:34px}
+.byline{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:conic-gradient(from 210deg,#fff,var(--blue),#0A1D7A,#fff);padding:2px}
+.avatar b{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#0b0d12;font:500 16px/1 var(--display);letter-spacing:-.04em}
+.byline strong{display:block;font:500 16px/1.2 var(--display)}
+.byline span{font:400 14px/1.3 var(--display);color:var(--text-2)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.seal{position:relative;width:96px;height:96px;flex:none}
+.seal svg{width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){ .seal svg{animation:spin 22s linear infinite} }
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal span{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
+@media (min-width:720px){ .seal{width:128px;height:128px} }
+
+/* ===== Brief (workflow-plan style) ===== */
+.brief{margin-top:12px;padding:30px 24px 34px;
+  background:radial-gradient(60% 70% at 50% 0%,rgba(61,126,255,.35),transparent 60%),
+             radial-gradient(70% 80% at 100% 100%,#1a3cc8 0%,#0a1a6b 40%,transparent 75%),#05060a}
+@media (min-width:720px){ .brief{padding:44px 40px 48px} }
+.brief-top{position:relative;z-index:2;display:grid;gap:18px}
+@media (min-width:960px){ .brief-top{grid-template-columns:1.4fr 1fr;gap:56px;align-items:end} }
+.brief h2{font:400 clamp(30px,5.4vw,50px)/1.08 var(--display);letter-spacing:-.03em;margin:18px 0 0}
+.brief-note{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
+.steps{position:relative;z-index:2;list-style:none;margin:36px 0 0;padding:0;display:grid;gap:12px}
+.steps a{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:22px;
+  border:1px solid var(--line-2);background:rgba(10,12,18,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:border-color .2s,background-color .2s}
+.steps a:hover{border-color:rgba(61,126,255,.7);background:rgba(20,30,70,.6)}
+.steps .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);
+  font:500 12px/1 var(--display);color:var(--text-2)}
+.steps .t{flex:1;font:400 15px/1.4 var(--display);color:var(--white)}
+@media (min-width:900px){
+  .steps{gap:14px}
+  .steps li{width:max-content;max-width:72%}
+  .steps li:nth-child(1){margin-left:0} .steps li:nth-child(2){margin-left:9%}
+  .steps li:nth-child(3){margin-left:20%} .steps li:nth-child(4){margin-left:31%} .steps li:nth-child(5){margin-left:auto}
+  .steps a{border-radius:999px;padding:8px 10px 8px 10px}
+}
+.brief-foot{position:relative;z-index:2;display:flex;gap:12px;margin:34px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+.brief-foot::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:.55em;box-shadow:0 0 10px var(--blue)}
+
+/* ===== Sections ===== */
+.section{padding:76px 0 0}
+.sec-head{display:grid;gap:16px;margin-bottom:30px}
+.sec-head h2{font:400 clamp(30px,5.2vw,52px)/1.06 var(--display);letter-spacing:-.035em;margin:18px 0 0;max-width:18ch}
+.sec-note{margin:0;color:var(--muted);font-size:15px;max-width:42ch}
+@media (min-width:960px){ .sec-head{grid-template-columns:1fr auto;align-items:end;gap:48px} .sec-note{text-align:left;padding-bottom:8px} }
+
+/* Lead story */
+.lead{display:grid;gap:0;overflow:hidden;padding:0}
+.lead .ph{border-radius:0;aspect-ratio:1.91/1}
+.lead .body{padding:24px 22px 26px}
+.lead h3{font:400 clamp(28px,4.6vw,44px)/1.08 var(--display);letter-spacing:-.03em;margin:18px 0 0}
+.lead .sum{color:var(--text-2);font-size:16.5px;margin:16px 0 0;max-width:60ch}
+.lead-why{margin:22px 0 0;padding:16px 18px;border-radius:var(--r-md);
+  background:linear-gradient(120deg,rgba(61,126,255,.28),rgba(31,79,224,.08) 60%);border:1px solid rgba(61,126,255,.35)}
+.lead-why b{display:block;font:500 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#a9c4ff;margin-bottom:8px}
+.lead-why p{margin:0;font-size:15px;color:var(--white)}
+.followup{position:relative;z-index:4;margin:14px 0 0;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text-2)}
+.followup .badge{margin-top:1px}
+.followup a{color:var(--white);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.lead-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:22px}
+@media (min-width:960px){
+  .lead .ph{aspect-ratio:2.2/1}
+  .lead .body{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px;padding:36px 40px 32px}
+  .lead .lead-l h3{margin-top:20px}
+  .lead .lead-r .sum{margin-top:0}
+}
+
+/* Numbered capability cards (trace style) */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);
+  margin:0 calc(-1*var(--pad));padding:0 var(--pad) 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail > *{scroll-snap-align:start}
+@media (min-width:640px){ .rail{grid-auto-columns:46%} }
+@media (min-width:1000px){ .rail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0} }
+.num-card{display:flex;flex-direction:column;min-height:300px;padding:22px 20px 18px;border-radius:var(--r-lg);
+  border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(20,23,32,.7),rgba(13,15,20,.7));transition:border-color .2s,transform .2s}
+.num-card:hover{border-color:rgba(61,126,255,.6)}
+.num-card .no{font:300 44px/1 var(--display);letter-spacing:-.03em}
+.num-card h3{font:500 19px/1.25 var(--display);margin:22px 0 0;letter-spacing:-.01em}
+.num-card .sum{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.num-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}
+.num-card.on{border-color:rgba(61,126,255,.55);background:
+  radial-gradient(120% 90% at 0% 0%,#3D7EFF 0%,#1F4FE0 35%,#0A1D7A 70%,#0b0d14 100%)}
+.num-card.on .sum,.num-card.on .src{color:#dbe6ff}
+.num-card.on .why{color:#fff}
+.num-card.on .why::before{color:#fff}
+
+/* Team-style image cards */
+.person{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line-2);
+  background:var(--panel);transition:border-color .2s}
+.person:hover{border-color:rgba(61,126,255,.6)}
+.person .ph{border-radius:0;aspect-ratio:1.91/1}
+.person .body{padding:16px 18px 16px;display:flex;flex-direction:column;flex:1}
+.person h3{font:500 19px/1.25 var(--display);margin:0;letter-spacing:-.01em}
+.person .sum{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.person .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.person.on .body{background:linear-gradient(110deg,#2B66F5 0%,#1A3CC8 45%,#0b1a5e 100%)}
+.person.on .sum,.person.on .src{color:#dbe6ff}
+.person.on .why,.person.on .why::before{color:#fff}
+
+/* Feature + list */
+.split{display:grid;gap:14px}
+@media (min-width:960px){ .split{grid-template-columns:1.12fr 1fr;gap:18px;align-items:stretch} }
+.feature{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.feature .ph{border-radius:0}
+.feature .body{padding:22px 22px 22px;display:flex;flex-direction:column;flex:1}
+.feature h3{font:400 clamp(24px,3.4vw,32px)/1.12 var(--display);letter-spacing:-.025em;margin:0}
+.feature .sum{color:var(--text-2);font-size:15.5px;margin:12px 0 0}
+.feature .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}
+.list{padding:6px 18px}
+.row{display:grid;grid-template-columns:1fr 104px;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .ph{order:2;aspect-ratio:16/10;border-radius:var(--r-sm);align-self:start;margin-top:3px}
+.row h3{font:500 17px/1.28 var(--display);margin:0;letter-spacing:-.01em}
+.row .sum{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.row .src{display:block;margin-top:10px}
+@media (min-width:640px){ .row{grid-template-columns:1fr 150px} }
+.story:hover h3{color:#cfe0ff}
+
+/* Quick hits */
+.quick{list-style:none;margin:0;padding:6px 20px;display:grid}
+.quick li{border-top:1px solid var(--line)}
+.quick li:first-child{border-top:0}
+.quick a{display:flex;gap:12px;padding:15px 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.quick a::before{content:"✦";color:var(--blue);flex:none;font-size:13px;line-height:1.7}
+.quick strong{color:var(--white);font:500 15.5px/1.45 var(--display)}
+.quick a:hover strong{color:#cfe0ff}
+.quick .d{display:block;margin-top:4px;font:500 12px/1 var(--display);color:var(--faint)}
+@media (min-width:860px){
+  .quick{grid-template-columns:1fr 1fr;column-gap:40px;padding:8px 26px}
+  .quick li:nth-child(2){border-top:0}
+}
+
+/* Papers & repos */
+.duo{display:grid;gap:14px}
+@media (min-width:960px){ .duo{grid-template-columns:1.1fr 1fr;gap:18px} }
+.box{padding:22px 20px}
+.box h3.cap{display:flex;justify-content:space-between;align-items:center;font:500 15px/1 var(--display);margin:0 0 6px}
+.box p.cap-note{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.papers{list-style:none;margin:0;padding:0}
+.papers li{border-top:1px solid var(--line)}
+.papers li:first-child{border-top:0}
+.papers a{display:grid;grid-template-columns:1fr 38px;gap:14px;align-items:center;padding:14px 0}
+.papers b{display:block;font:500 16.5px/1.3 var(--display)}
+.papers .txt{min-width:0}
+.papers .d{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.go{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;color:var(--white);border:1px solid var(--line-2);font-size:15px;transition:background-color .2s,border-color .2s}
+.papers a:hover .go,.swatch:hover .go{background:var(--blue);border-color:var(--blue)}
+.swatches{display:grid;gap:12px}
+.swatch{display:block;padding:14px 14px 12px;border-radius:var(--r-md);background:rgba(20,23,32,.9);border:1px solid var(--line-2)}
+.swatch .top{display:flex;justify-content:space-between;align-items:center}
+.swatch .name{font:500 15px/1.2 var(--display)}
+.swatch .go{width:28px;height:28px}
+.swatch .go svg{width:12px;height:12px}
+.swatch .desc{margin:4px 0 10px;font-size:12.5px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:10px;height:30px;padding:0 12px;margin-top:6px;
+  border-radius:999px;border:1px solid var(--line-2);font:500 12px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--text-2)}
+.kv .k{color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.kv .v{text-align:center}
+.kv.gain{background:linear-gradient(90deg,rgba(61,126,255,.35),rgba(61,126,255,.05));border-color:rgba(61,126,255,.45);color:#fff}
+.meter{height:4px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1F4FE0,#3D7EFF,#9cc0ff)}
+
+/* Sources ring (palette-wheel style) + footer panel */
+.endpanel{margin-top:76px;padding:24px 24px calc(26px + env(safe-area-inset-bottom));
+  background:radial-gradient(80% 60% at 50% 100%,#1b3fd6 0%,#0a1a6b 40%,transparent 75%),
+             radial-gradient(50% 40% at 0% 0%,rgba(61,126,255,.2),transparent 60%),#05060a}
+@media (min-width:720px){ .endpanel{padding:32px 40px 36px} }
+.sources{position:relative;z-index:2}
+.sources summary{list-style:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;width:max-content;max-width:100%;border-radius:999px}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary .eyebrow{transition:border-color .2s,background-color .2s}
+.sources summary:hover .eyebrow{border-color:rgba(61,126,255,.7);background:rgba(20,30,70,.6)}
+.sum-hint{font:400 13.5px/1 var(--display);color:var(--muted)}
+.chev{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;position:relative}
+.chev::before,.chev::after{content:"";position:absolute;width:11px;height:1.6px;border-radius:2px;background:var(--white);transition:transform .25s ease}
+.chev::after{transform:rotate(90deg)}
+.sources[open] .chev::after{transform:rotate(0)}
+.sources-body h2{font:400 clamp(28px,4.8vw,46px)/1.08 var(--display);letter-spacing:-.03em;margin:26px 0 0;max-width:20ch}
+@media (prefers-reduced-motion:no-preference){ .sources[open] .sources-body{animation:reveal .35s ease} }
+@keyframes reveal{from{opacity:0;transform:translateY(-6px)}}
+.end-grid{position:relative;z-index:2;display:grid;gap:30px;margin-top:26px}
+@media (min-width:900px){ .end-grid{grid-template-columns:auto 1fr;gap:56px;align-items:center} }
+.ring{position:relative;width:220px;height:220px;margin:0 auto}
+.ring svg{width:100%;height:100%;overflow:visible}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{display:block;font:300 46px/1 var(--display);letter-spacing:-.03em}
+.ring .c span{font:500 12px/1 var(--display);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.legend{display:grid;gap:12px}
+@media (min-width:640px){ .legend{grid-template-columns:1fr 1fr} }
+.legend .swatch .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+.colophon{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end;
+  margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.colophon p{margin:0;max-width:60ch;color:var(--muted);font-size:13.5px}
+.wordmark{font:400 clamp(64px,16vw,190px)/.8 var(--display);letter-spacing:-.06em;margin:46px 0 0;position:relative;z-index:2;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
+.totop{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--white);color:var(--bg);font:500 14px/1 var(--display)}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:60;
+  background:linear-gradient(90deg,#1F4FE0,#3D7EFF,#cfe0ff)}
+
+/* ===== Kit additions ===== */
+.upd{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-right:8px;border-radius:999px;vertical-align:3px;
+  background:rgba(61,126,255,.18);border:1px solid rgba(61,126,255,.5);color:#cfe0ff;font:600 10.5px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.notes{position:relative;z-index:2;margin:22px 0 0;padding:14px 16px;border-radius:var(--r-md);border:1px solid rgba(255,190,90,.35);background:rgba(255,170,60,.07);color:#f3d9b0;font-size:13.5px}
+.notes p{margin:0}.notes p+p{margin-top:6px}
+.short{position:relative;z-index:2;margin:0;padding:22px 20px;border-radius:var(--r-lg);border:1px dashed var(--line-2);color:var(--muted);text-align:center}
+
+a.ph-link{display:contents}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to stories</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="topbar"><div class="topbar-in">
+  <a class="logo" href="#main" aria-label="Daily Diffusion, back to top">daily <b>diffusion</b><sup></sup></a>
+  <nav class="topnav" aria-label="Sections"><ul><li><a href="#brief">Brief</a></li><li><a href="#top">Top story</a></li><li><a href="#work">For you</a></li><li><a href="#world">World</a></li><li><a href="#agents">Agents</a></li><li><a href="#quick">Quick hits</a></li></ul></nav>
+  <a class="cta" href="#brief">60-sec brief</a>
+</div></div>
+<main id="main">
+<div class="panels">
+<section class="panel hero" aria-labelledby="hero-h">
+  <div class="guides" aria-hidden="true"></div>
+  <div class="wave" aria-hidden="true"></div><div class="wave w2" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="hero-tags"><span class="pill">AI</span><span class="pill">Agents</span><span class="pill">Creative production</span><span class="pill">Daily edition</span><span class="pill">Wed 16 Dec 2026</span></div>
+  <div class="hero-main">
+    <h1 id="hero-h">Today’s AI news, <em class="it">denoised.</em></h1>
+    <p class="hero-sub">Wednesday, 16 December 2026. Like a diffusion model turning static into a sharp image, we take a day of AI noise and resolve it into what matters for creative production.</p>
+    <div class="stats"><span class="pill">9 stories</span><span class="pill">2 min read</span><a class="pill pill-link" href="#sources" data-open="sources">9 items swept</a></div>
+  </div>
+  <div class="hero-foot">
+    <div class="byline"><span class="avatar"><b>dd</b></span><div><strong>Daily Diffusion</strong><span>Your daily dose of AI</span></div></div>
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <circle cx="60" cy="60" r="58" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.25)"/>
+      <text fill="#fff" font-family="Outfit, Inter, sans-serif" font-size="10.2" letter-spacing="2.2"><textPath href="#circ">DAILY DIFFUSION · AI NEWS, DENOISED · </textPath></text></svg><span>✦</span></div>
+  </div>
+</section><section class="panel brief" id="brief" aria-labelledby="brief-h">
+  <div class="guides" aria-hidden="true"></div>
+  <div class="brief-top"><div><span class="eyebrow"><i></i>In 60 seconds</span>
+    <h2 id="brief-h">Five clear signals from today’s <em class="it">noise.</em></h2></div>
+    <p class="brief-note">The shortest path through today’s edition. Tap any line to jump straight to the full story.</p></div>
+  <ol class="steps"><li><a href="#top"><span class="n">01</span><span class="t">Potentially AI is pitching one subscription for 500-plus models across text, image, audio and video.</span><span class="badge">Top story</span></a></li><li><a href="#newtake-kling-pixverse"><span class="n">02</span><span class="t">Newtake added Kling 4.5 Preview and PixVerse V7 to its AI video toolset in a Dec. 15 release.</span><span class="badge">For your work</span></a></li><li><a href="#ledge-enterprise-ai"><span class="n">03</span><span class="t">Ledge.ai is using a Dec. 16 event to frame enterprise AI adoption planning for 2026 to 2027.</span><span class="badge">The world</span></a></li><li><a href="#lyria-4"><span class="n">04</span><span class="t">Google Lyria 4 is being reported as a targeted music-editing update, but source depth is limited here.</span><span class="badge">The world</span></a></li><li><a href="#openai-beal-claim"><span class="n">05</span><span class="t">OpenAI&#x27;s reported Beal conjecture item is treated as a claim, not mathematical consensus.</span><span class="badge">The world</span></a></li></ol>
+  <p class="brief-foot">Daily Diffusion reads the latest Radar and Briefing sweeps, drops anything covered in the last seven editions and keeps what matters for creative production.</p>
+</section></div>
+<div class="wrap"><section class="section" id="top" aria-labelledby="lead-h">
+<header class="sec-head"><div><span class="eyebrow"><i></i>Top story</span><h2>Today’s <span class="hl">headline.</span></h2></div><p class="sec-note">The one story to read in full today.</p></header>
+<article class="glass lead story"><a class="ph-link" href="https://uk.advfn.com/market-news/article/27935/potentially-ai-launches-commercial-workspace-with-access-to-more-than-500-ai-models-under-a-single-subscription" target="_blank" rel="noopener" aria-label="Open source for story image"><div class="ph"><img src="https://uk.advfn-editors.com/wp-content/uploads/2026/09/AI-circuit.png" alt="Potentially AI launches a 500-plus-model commercial workspace" width="1200" height="630" decoding="async"></div></a><div class="body">
+  <div class="lead-l"><span class="pill">Tools</span><h3 id="lead-h"><a href="https://uk.advfn.com/market-news/article/27935/potentially-ai-launches-commercial-workspace-with-access-to-more-than-500-ai-models-under-a-single-subscription" target="_blank" rel="noopener">Potentially AI launches a 500-plus-model commercial workspace</a></h3></div>
+  <div class="lead-r"><p class="sum">Potentially AI says its new workspace puts more than 500 text, image, audio and video models behind one subscription, according to a Dec. 16 ADVFN market-news item.</p><div class="lead-why"><b>✦ Why it matters for us</b><p>A single procurement wrapper for many media models could simplify testing across copy, image, audio and video teams.</p></div><p class="followup"><span class="badge">Follow-up</span><span>The associated image is a publisher illustration, not a product screenshot. <a href="https://uk.advfn-editors.com/wp-content/uploads/2026/09/AI-circuit.png" target="_blank" rel="noopener">Read&nbsp;more</a></span></p><div class="lead-foot"><span class="src">ADVFN market news</span><span class="spark" aria-hidden="true">✦</span></div></div>
+</div></article></section><section class="section" id="work" aria-labelledby="work-h"><header class="sec-head"><div><span class="eyebrow"><i></i>Built for your work</span><h2 id="work-h">Picked for <span class="hl">creative production</span> teams.</h2></div><p class="sec-note">Repos and launches you could put to work this week.</p></header><div class="rail" role="list"><article class="num-card story on" role="listitem" id="newtake-kling-pixverse"><span class="no">01</span><h3><a href="https://prtimes.jp/main/html/rd/p/000000003.000194215.html" target="_blank" rel="noopener">Newtake adds Kling 4.5 Preview and PixVerse V7</a></h3><p class="sum">Resonate AI&#x27;s Dec. 15 PR TIMES release says Newtake added Kling 4.5 Preview and PixVerse V7 to its AI video generation lineup.</p><p class="why"><span class="sr">For your work: </span>Production teams comparing video models can test two current generators inside one workflow instead of rebuilding prompts elsewhere.</p><div class="foot"><span class="src">PR TIMES</span><span class="spark" aria-hidden="true">✦</span></div></article><article class="num-card story" role="listitem" id="alibaba-cloud-video-workflow"><span class="no">02</span><h3><a href="https://k.sina.com.cn/article_7857201856_1d45362c001908x9me.html" target="_blank" rel="noopener">Alibaba Cloud AI video workflow gets a six-stage writeup</a></h3><p class="sum">A Sina item describes an Alibaba Cloud AI video-production process as a six-stage workflow, from planning through production steps.</p><p class="why"><span class="sr">For your work: </span>The useful signal is the workflow framing, not an independent verification of the platform claims.</p><div class="foot"><span class="src">Sina</span><span class="spark" aria-hidden="true">✦</span></div></article></div></section><section class="section" id="world" aria-labelledby="world-h"><header class="sec-head"><div><span class="eyebrow"><i></i>The world</span><h2 id="world-h">The big <span class="hl">moves</span> in AI this week.</h2></div><p class="sec-note">Models, money and the moves that shape the tools you use.</p></header><div class="split"><article class="glass feature story" id="ledge-enterprise-ai"><a class="ph-link" href="https://prtimes.jp/main/html/rd/p/000000072.000030320.html" target="_blank" rel="noopener" aria-label="Open source for story image"><div class="ph"><img src="https://prcdn.freetls.fastly.net/release_image/30320/72/30320-72-c4747540dfb36b2a8d5bec05c5320f70-1200x628.png" alt="Ledge.ai frames a 2026 to 2027 enterprise AI adoption push" width="1200" height="630" loading="lazy" decoding="async"></div></a><div class="body"><h3><a href="https://prtimes.jp/main/html/rd/p/000000072.000030320.html" target="_blank" rel="noopener">Ledge.ai frames a 2026 to 2027 enterprise AI adoption push</a></h3><p class="sum">Ledge.ai&#x27;s PR TIMES release promotes a 26to27 special and a Dec. 16 event focused on enterprise AI adoption and the shift from trials to implementation.</p><p class="why"><span class="sr">For your work: </span>Enterprise adoption signals affect the budgets, approvals and governance creative AI pilots must clear.</p><div class="foot"><span class="src">PR TIMES</span><span class="spark" aria-hidden="true">✦</span></div></div></article><div class="glass list"><article class="row story" id="lyria-4"><div class="ph ph-empty" aria-hidden="true"><span>✦</span></div><div><h3><a href="https://techstartups.com/2026/12/15/ai-news-today-openai-claims-math-breakthrough-anthropic-says-the-singularity-has-begun-google-launches-lyria-4/" target="_blank" rel="noopener">Google Lyria 4 is reported with targeted music edits</a></h3><p class="sum">TechStartups&#x27; Dec. 15 roundup reports Google Lyria 4 as a music-generation update focused on targeted edits, alongside several other AI industry items.</p><p class="why"><span class="sr">For your work: </span>Targeted edits matter more than full-track generation when teams need to revise a cue without restarting a soundtrack.</p><span class="src">TechStartups</span></div></article><article class="row story" id="openai-beal-claim"><div class="ph ph-empty" aria-hidden="true"><span>✦</span></div><div><h3><a href="https://techstartups.com/2026/12/15/ai-news-today-openai-claims-math-breakthrough-anthropic-says-the-singularity-has-begun-google-launches-lyria-4/" target="_blank" rel="noopener">OpenAI&#x27;s reported Beal conjecture proof remains a claim</a></h3><p class="sum">The same TechStartups roundup says OpenAI claimed a Beal conjecture proof, but this dry run does not confirm peer review or wider mathematical acceptance.</p><p class="why"><span class="sr">For your work: </span>Treat frontier-model research claims as watch-list items until independent experts and primary materials catch up.</p><span class="src">TechStartups</span></div></article></div></div></section><section class="section" id="agents" aria-labelledby="agents-h"><header class="sec-head"><div><span class="eyebrow"><i></i>AI agents &amp; tools</span><h2 id="agents-h">What your <span class="hl">assistants</span> can do now.</h2></div><p class="sec-note">New things your AI assistants and browsers can do for you.</p></header><div class="split" style="grid-template-columns:1fr"><article class="glass feature story" id="chatgpt-work-consolidation"><div class="ph ph-empty" aria-hidden="true"><span>✦</span></div><div class="body"><h3><a href="https://k.sina.com.cn/article_7857201856_1d45362c001908x9me.html" target="_blank" rel="noopener">ChatGPT chat and work surfaces are reported to be consolidating</a></h3><p class="sum">Sina&#x27;s Dec. 16 item describes ChatGPT&#x27;s chat and work interface as moving toward a more unified workspace, but the claims are not independently verified here.</p><p class="why"><span class="sr">For your work: </span>A unified assistant surface changes how briefs, files and iterative reviews may be managed inside day-to-day production.</p><div class="foot"><span class="src">Sina</span><span class="spark" aria-hidden="true">✦</span></div></div></article></div></section><section class="section" id="quick" aria-labelledby="quick-h"><header class="sec-head"><div><span class="eyebrow"><i></i>Quick hits</span><h2 id="quick-h">Everything else, <span class="hl">one line</span> each.</h2></div><p class="sec-note">Tap any line to open the source.</p></header><ul class="glass quick"><li><a href="https://uk.advfn-editors.com/wp-content/uploads/2026/09/AI-circuit.png" target="_blank" rel="noopener"><span><strong>Image coverage</strong> — Two direct image URLs were supplied; other cards use source text and placeholders.<span class="d">Dry run note</span></span></a></li><li><a href="https://prtimes.jp/main/html/rd/p/000000003.000194215.html" target="_blank" rel="noopener"><span><strong>Source confidence</strong> — PR releases are treated as company claims, not independent product reviews.<span class="d">Editorial note</span></span></a></li></ul></section></div><div class="panels"><section class="panel endpanel" aria-label="About this edition">
+  <div class="guides" aria-hidden="true"></div>
+  <details class="sources" id="sources">
+  <summary><span class="eyebrow"><i></i>Where it came from</span><span class="sum-hint">9 items from 2 sweeps</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="sources-body"><h2 id="src-h">2 sweeps, <span class="hl">9 items</span>, one clear picture.</h2>
+  <div class="end-grid"><div class="ring" role="img" aria-label="Briefing 7 items, Images 2 items">
+    <svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="80" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="16"/><circle cx="110" cy="110" r="80" fill="none" stroke="#3D7EFF" stroke-width="16" stroke-linecap="round" stroke-dasharray="381.0 121.7" stroke-dashoffset="-0.0" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="80" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-dasharray="101.7 401.0" stroke-dashoffset="-391.0" transform="rotate(-90 110 110)"/><circle cx="30.1" cy="106.0" r="11" fill="#3D7EFF" stroke="#0D0F14" stroke-width="4"/><circle cx="100.0" cy="30.6" r="11" fill="#FFFFFF" stroke="#0D0F14" stroke-width="4"/></svg>
+    <div class="c"><div><b>9</b><span>items swept</span></div></div></div>
+  <div class="legend"><div class="swatch"><div class="top"><span class="name"><span class="dot" style="background:#3D7EFF"></span>Briefing</span><span class="badge">7 items</span></div><p class="desc">Externally checked Dec. 15 to 16 source observations supplied for this dry run.</p><div class="kv"><span class="k">Share</span><span class="v">78%</span><span>7/9</span></div></div><div class="swatch"><div class="top"><span class="name"><span class="dot" style="background:#FFFFFF"></span>Images</span><span class="badge">2 items</span></div><p class="desc">Two direct story-image URLs supplied by separate web search and preserved as HTTPS links.</p><div class="kv"><span class="k">Share</span><span class="v">22%</span><span>2/9</span></div></div></div></div></div>
+</details><div class="notes" role="note"><p>⚠ Unpublished dry run only: publish and delivery are disabled in local owner settings.</p><p>⚠ Sandbox DNS failed for all named source and image URLs, so status, content type and og:image checks could not be completed here.</p><p>⚠ The ADVFN image is described as a publisher illustration, not a screenshot; the Ledge.ai PR image URL was supplied by separate search and was not load-tested in this sandbox.</p><p>⚠ No prior editions were present in the restored kit ledger; the bundled example was used only for regression and overlap reference.</p></div>
+  <div class="colophon"><p>Daily Diffusion dry run assembled from the supplied Dec. 15 to 16 observations. Items from releases and roundups are attributed as claims unless independently verified in the source.</p><a class="totop" href="#main">↑ Back to top</a></div>
+  <p class="wordmark" aria-hidden="true">diffusion</p>
+</section></div>
+</main>
+</body>
+</html>
